@@ -1,0 +1,16 @@
+// Handle unknown API routes (404)
+export const notFound = (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+};
+
+// Handle all errors from controllers
+export const errorHandler = (err, req, res, next) => {
+  const status = err.statusCode || 500;
+  res.status(status).json({
+    success: false,
+    message: err.message || 'Server Error',
+  });
+};
