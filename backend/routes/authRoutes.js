@@ -1,9 +1,13 @@
+
 import express from 'express';
-import { authStatus } from '../controllers/authController.js';
+import {
+  authStatus,
+  registerUser,
+} from '../controllers/authController.js';
 
 const router = express.Router();
 
-// M2 adds: router.post('/login', loginUser);
 router.get('/status', authStatus);
+router.post('/register', registerUser);
 
 export default router;

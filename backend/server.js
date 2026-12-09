@@ -1,3 +1,6 @@
+import dns from 'dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -27,6 +30,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.get('/api/health', (req, res) => {
   res.json({ success: true, status: 'ok', message: 'Smart College Backend is running' });
 });
+
 
 // Main API routes
 app.use('/api/auth', authRoutes);
