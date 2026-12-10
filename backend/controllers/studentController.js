@@ -1,4 +1,4 @@
-
+import Attendance from '../models/attendance.js';
 import User from '../models/user.js';
 
 export const studentStatus = (req, res) => {
@@ -33,6 +33,50 @@ export const getStudentDashboard = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Server error while fetching dashboard',
+    });
+  }
+};
+
+export const getStudentAttendance = async (req, res) => {
+  try {
+    const attendance = await Attendance.find({
+      student: req.user.id,
+    }).sort({ date: -1 });
+
+    const totalClasses = attendance.length;
+
+    const presentClasses = attendance.filter(
+      (record) => record.status === 'present'
+    ).length;
+
+    const absentClasses = attendance.filter(
+      (record) => record.status === 'absent'
+    ).length;
+
+    const lateClasses = attendance.filter(
+      (record) => record.status === 'late'
+    ).length;
+
+    const attendancePercentage = totalClasses > 0
+      ? ((presentClasses / totalClasses) * 100).toFixed(2)
+      : '0.00';
+
+    res.status(200).json({
+      success: true,
+      message: 'Attendance fetched successfully',
+      summary: {
+        totalClasses,
+        presentClasses,
+        absentClasses,
+        lateClasses,
+        attendancePercentage: `${attendancePercentage}%`,
+      },
+      attendance,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching attendance',
     });
   }
 };
