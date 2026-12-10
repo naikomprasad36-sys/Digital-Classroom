@@ -1,11 +1,26 @@
+
 import express from 'express';
-import { studentStatus } from '../controllers/studentController.js';
-// Future: import { protect, checkRole } from '../middleware/authMiddleware.js';
+
+import {
+  studentStatus,
+  getStudentDashboard,
+} from '../controllers/studentController.js';
+
+import {
+  protect,
+  checkRole,
+} from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// Future: router.use(protect, checkRole('student'));
 router.get('/status', studentStatus);
+
+router.get(
+  '/dashboard',
+  protect,
+  checkRole('student'),
+  getStudentDashboard
+);
 
 // Team members add routes below:
 // M1 (Quiz):          router.get('/quiz', ...)
