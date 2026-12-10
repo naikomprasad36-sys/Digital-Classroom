@@ -17,12 +17,10 @@ const generateToken = (user) => {
 };
 
 // Register User
+
 export const registerUser = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
-    console.log("REQUEST BODY:", req.body);
-console.log("CONTENT TYPE:", req.headers['content-type']);
-
+    const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -40,7 +38,9 @@ console.log("CONTENT TYPE:", req.headers['content-type']);
 
     const normalizedEmail = email.trim().toLowerCase();
 
-    const existingUser = await User.findOne({ email: normalizedEmail });
+    const existingUser = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (existingUser) {
       return res.status(409).json({
@@ -51,18 +51,19 @@ console.log("CONTENT TYPE:", req.headers['content-type']);
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    // Public registration always creates a student
     const user = await User.create({
       name: name.trim(),
       email: normalizedEmail,
       password: hashedPassword,
-      role: role || 'student',
+      role: 'student',
     });
 
     const token = generateToken(user);
 
     return res.status(201).json({
       success: true,
-      message: 'User registered successfully',
+      message: 'Student registered successfully',
       token,
       user: {
         id: user._id,
@@ -78,6 +79,7 @@ console.log("CONTENT TYPE:", req.headers['content-type']);
     });
   }
 };
+
 
 // Auth Status
 export const authStatus = (req, res) => {
