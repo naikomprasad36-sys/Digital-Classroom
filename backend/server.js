@@ -46,7 +46,7 @@ app.use('/api/student', studentRoutes);
 app.use('/api/teacher', teacherRoutes);
 
 app.use('/api/videos', videoRoutes);
-app.use('/uploads', express.static('uploads'));
+
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/assignments', assignmentRoutes);
 app.use('/api/quizzes', quizRoutes);
