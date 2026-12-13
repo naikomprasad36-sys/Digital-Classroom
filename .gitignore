@@ -30,3 +30,5 @@ Thumbs.db
 # Uploaded files (keep directory structure via .gitkeep)
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+backend/createAdmin.js
