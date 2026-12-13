@@ -1,7 +1,10 @@
 
 import express from 'express';
 
-import { markAttendance } from '../controllers/teacherController.js';
+import {
+  markAttendance,
+  getTeacherDashboard,
+} from '../controllers/teacherController.js';
 
 import {
   protect,
@@ -9,6 +12,14 @@ import {
 } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
+
+// Teacher Dashboard
+router.get(
+  '/dashboard',
+  protect,
+  checkRole('teacher'),
+  getTeacherDashboard
+);
 
 // Teacher Attendance API
 router.post(
