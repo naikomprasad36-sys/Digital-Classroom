@@ -17,6 +17,8 @@ import notificationRoutes from './routes/notificationRoutes.js';
 import assignmentRoutes from './routes/assignmentRoutes.js';
 import quizRoutes from './routes/quizRoutes.js';
 import doubtRoutes from './routes/doubtRoutes.js';
+import courseRoutes from './routes/courseRoutes.js';
+import enrollmentRoutes from './routes/enrollmentRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 dotenv.config();
@@ -48,6 +50,8 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/assignments', assignmentRoutes);
 app.use('/api/quizzes', quizRoutes);
 app.use('/api/doubts', doubtRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/enrollments', enrollmentRoutes);
 
 // Error handling
 app.use(notFound);
