@@ -15,6 +15,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import videoRoutes from './routes/videoRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import assignmentRoutes from './routes/assignmentRoutes.js';
+import quizRoutes from './routes/quizRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 dotenv.config();
@@ -44,6 +45,7 @@ app.use('/api/videos', videoRoutes);
 app.use('/uploads', express.static('uploads'));
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/assignments', assignmentRoutes);
+app.use('/api/quizzes', quizRoutes);
 
 // Error handling
 app.use(notFound);
