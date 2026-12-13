@@ -11,7 +11,7 @@ import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import studentRoutes from './routes/studentRoutes.js';
 import teacherRoutes from './routes/teacherRoutes.js';
-import adminRoutes from './routes/adminRoutes.js';
+
 import videoRoutes from './routes/videoRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import assignmentRoutes from './routes/assignmentRoutes.js';
@@ -19,6 +19,7 @@ import quizRoutes from './routes/quizRoutes.js';
 import doubtRoutes from './routes/doubtRoutes.js';
 import courseRoutes from './routes/courseRoutes.js';
 import enrollmentRoutes from './routes/enrollmentRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 dotenv.config();
@@ -43,7 +44,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/student', studentRoutes);
 app.use('/api/teacher', teacherRoutes);
-app.use('/api/admin', adminRoutes);
+
 app.use('/api/videos', videoRoutes);
 app.use('/uploads', express.static('uploads'));
 app.use('/api/notifications', notificationRoutes);
@@ -52,6 +53,7 @@ app.use('/api/quizzes', quizRoutes);
 app.use('/api/doubts', doubtRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/enrollments', enrollmentRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Error handling
 app.use(notFound);
