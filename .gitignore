@@ -27,8 +27,12 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Uploaded files (keep directory structure via .gitkeep)
+# Uploaded files
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# Keep videos out of GitHub
+backend/uploads/videos/*
+!backend/uploads/videos/.gitkeep
 
 backend/createAdmin.js
