@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { BookOpenCheck, Eye, EyeOff, GraduationCap, ShieldCheck } from 'lucide-react';
-import { DEMO_USERS, useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const ROLES = [
   { id: 'student', label: 'Student', icon: GraduationCap },
@@ -175,25 +175,7 @@ export default function Login() {
         </form>
 
         {/* Demo Credentials */}
-        <div className="mt-5 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
-          <div className="flex items-center justify-between">
-            <span className="font-semibold">Demo Login:</span>
-            {role && (
-              <button
-                type="button"
-                onClick={fillDemo}
-                className="font-semibold text-blue-600 hover:underline"
-              >
-                Fill {role} details
-              </button>
-            )}
-          </div>
-          <p className="mt-1">
-            {role
-              ? `${DEMO_USERS[role].email} / ${DEMO_USERS[role].password}`
-              : 'Select a role above to view demo credentials.'}
-          </p>
-        </div>
+       
       </div>
     </div>
   );

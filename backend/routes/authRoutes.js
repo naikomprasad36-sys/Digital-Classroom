@@ -1,9 +1,24 @@
+
 import express from 'express';
-import { authStatus } from '../controllers/authController.js';
+
+import {
+  authStatus,
+  registerUser,
+  loginUser,
+  getMyProfile
+} from '../controllers/authController.js';
+
+import { protect } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// M2 adds: router.post('/login', loginUser);
 router.get('/status', authStatus);
+
+router.post('/register', registerUser);
+
+router.post('/login', loginUser);
+
+// Protected Profile API
+router.get('/profile', protect, getMyProfile);
 
 export default router;
