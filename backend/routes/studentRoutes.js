@@ -1,4 +1,4 @@
-
+import videoRoutes from './videoRoutes.js';
 import express from 'express';
 
 import {
@@ -15,6 +15,7 @@ import {
 const router = express.Router();
 
 router.get('/status', studentStatus);
+router.use('/video-lectures', videoRoutes);
 
 router.get(
   '/dashboard',

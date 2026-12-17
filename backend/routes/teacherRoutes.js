@@ -1,4 +1,5 @@
 
+import videoRoutes from './videoRoutes.js';
 import express from 'express';
 
 import {
@@ -20,6 +21,9 @@ router.get(
   checkRole('teacher'),
   getTeacherDashboard
 );
+// Future: router.use(protect, checkRole('teacher'));
+router.get('/status', teacherStatus);
+router.use('/video-lectures', videoRoutes);
 
 // Teacher Attendance API
 router.post(
